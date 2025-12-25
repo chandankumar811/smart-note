@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+.bg-primary-gradient {
+  background: linear-gradient(
+    to right,
+    rgb(79 70 229),
+    rgb(147 51 234)
+  );
+}
+
+.ui-primary-hover {
+  @apply transition-all shadow-lg hover:shadow-xl
+         focus:ring-4 focus:ring-indigo-300;
+}
+
+/* :root {
+  --primary-gradient: linear-gradient(to right, #4f46e5, #9333ea);
+} */
+
+
+.ui-primary-hover:hover {
+  background-image: linear-gradient(
+    to right,
+    rgb(67 56 202),  /* indigo-700 */
+    rgb(126 34 206),  /* purple-700 */
+    translate
+  );
+}

@@ -1,8 +1,10 @@
 import { Body, Controller, Post, Get, Req, UseGuards } from "@nestjs/common";
 import { Request } from "express";
 import { TasksService } from "./tasks.service";
-import { AddTaskDto } from "./schemas/dto/add-task.dto";
+import { AddTaskDto } from "./dto/add-task.dto";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { DeleteTaskDto } from "./dto/delete-task.dto";
+import { ToggleTaskStatusDto } from "./dto/toggle-task-status.dto";
 
 @Controller("tasks")
 @UseGuards(JwtAuthGuard)
@@ -15,11 +17,18 @@ export class TasksController {
   }
 
   @Get("get-all-task")
-  getAllTask(@Req() req: Request){
+  getAllTask(@Req() req: Request) {
     return this.tasksService.getAllTask(req.user?.id);
   }
 
   @Post("delete-task")
-  deleteTask(@Body(): )
+  deleteTaskById(@Body() deleteTaskDto: DeleteTaskDto) {
+    // console.log('CONTROLLER DTO:', deleteTaskDto); 
+    return this.tasksService.deleteTaskById(deleteTaskDto.taskId);
+  }
 
+  @Post('toggle-status')
+  toggleStatus(@Body() dto: ToggleTaskStatusDto){
+    return this.tasksService.toggleTaskStatus(dto.taskId);
+  }
 }

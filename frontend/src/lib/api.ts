@@ -11,7 +11,7 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("accessToken");
-  console.log("Token in api", token);
+  // console.log("Token in api", token);
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
